@@ -1,6 +1,9 @@
 <?php
 
+session_start();
+
 require_once ('koneksi.php');
+require_once ('auth.php');
 $hasil = mysqli_query($koneksi, "SELECT * FROM anggota");
 
 ?>
@@ -33,8 +36,15 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota");
 </head>
 
 <body>
+    <h2>Selama Datang <?= $_SESSION['username']?></h2>
     <h1>Data Mahasiswa</h1>
-
+    <a href="form_anggota.php">
+        <button>Tambah Anggota</button>
+    </a>
+    <form action="logout.php" method="POST" style="display:inline;"
+    onsubmit="return confirm('Yakin Ingin Logout?');">
+    <button type="submit">Logout</button>
+</form>
     <table border="1">
         <thead>
             <tr>
@@ -45,6 +55,8 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota");
                 <th>no_hp</th>
                 <th>jenis_anggota</th>
                 <th>alamat</th>
+                <th>edit</th>
+                <th>hapus</th>
             </tr>
         </thead>
         <tbody>
@@ -62,6 +74,17 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota");
                     <td><?= htmlspecialchars($row['no_hp']); ?></td>
                     <td><?= htmlspecialchars($row['jenis_anggota']); ?></td>
                     <td><?= htmlspecialchars($row['alamat']); ?></td>
+                    <td>
+                        <a href="edit_anggota.php?id=<?= $row['id']; ?>">
+                            <button type="button">Edit</button>
+                        </a>
+                    </td>
+                    <td>
+                        <form action="hapus.php" method="post" onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+                            <input type="hidden" name="id" value="<?= $row['id']; ?>">
+                            <button type="submit">Hapus</button>
+                        </form>
+                    </td>
                 </tr>
             <?php }
             ; ?>
